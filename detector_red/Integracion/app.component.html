@@ -1,0 +1,33 @@
+<ion-app>
+
+  <ion-menu contentId="main-content" type="overlay">
+    <ion-header>
+      <ion-toolbar color="dark">
+        <ion-title>APEX MOTORS</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content>
+      <app-opciones-navegacion></app-opciones-navegacion>
+    </ion-content>
+  </ion-menu>
+
+  <div class="ion-page" id="main-content">
+
+    <!-- Indicador del estado de conexión -->
+    <div
+      class="network-status"
+      [class.online]="(isConnected$ | async) === true"
+      [class.offline]="(isConnected$ | async) === false"
+      role="status"
+      aria-live="polite">
+
+      {{ (isConnected$ | async) ? 'En línea' : 'Sin conexión' }}
+
+    </div>
+
+    <ion-router-outlet></ion-router-outlet>
+
+  </div>
+
+</ion-app>

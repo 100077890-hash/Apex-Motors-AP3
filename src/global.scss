@@ -35,3 +35,28 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Indicador de conexión de Apex Motors */
+.network-status {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+/* Dispositivo conectado a internet */
+.network-status.online {
+  background: #173d2a;
+  color: #65e69a;
+}
+
+/* Dispositivo sin conexión */
+.network-status.offline {
+  background: #4a2020;
+  color: #ff8888;
+}
