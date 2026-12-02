@@ -1,0 +1,37 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Modo Offline</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Conexión no disponible</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      Estás sin conexión. Tus datos se guardarán localmente
+      hasta recuperar el acceso a internet.
+
+      <ion-button
+        expand="block"
+        color="dark"
+        (click)="guardarDato()">
+        Guardar dato local
+      </ion-button>
+
+      <p *ngIf="mensaje">
+        {{ mensaje }}
+      </p>
+
+      <p *ngIf="vehiculoGuardado">
+        Vehículo almacenado: {{ vehiculoGuardado }}
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
