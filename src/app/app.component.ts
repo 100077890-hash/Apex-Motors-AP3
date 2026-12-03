@@ -13,6 +13,7 @@ import {
 
 import { OpcionesNavegacionComponent } from './opciones-navegacion/opciones-navegacion.component';
 import { NetworkService } from './services/network.service';
+import { SyncService } from './services/sync';
 
 @Component({
   selector: 'app-root',
@@ -31,13 +32,13 @@ import { NetworkService } from './services/network.service';
 })
 export class AppComponent {
 
-  // Estado de conexión disponible para la interfaz
   isConnected$ = this.networkService.isConnected$;
 
-  constructor(private networkService: NetworkService) {
-
-    // Iniciar la detección de red al abrir la aplicación
+  constructor(
+    private networkService: NetworkService,
+    private syncService: SyncService
+  ) {
     this.networkService.startMonitoring();
-
+    this.syncService.iniciarSincronizacion();
   }
 }

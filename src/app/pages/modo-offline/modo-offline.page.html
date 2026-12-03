@@ -8,9 +8,9 @@
 <ion-content class="ion-padding">
 
   <ion-card>
-    <ion-card-header>
-      <ion-card-title>Conexión no disponible</ion-card-title>
-    </ion-card-header>
+    <ion-card-title>
+  {{ (networkService.isConnected$ | async) ? 'Conexión disponible' : 'Conexión no disponible' }}
+</ion-card-title>
 
     <ion-card-content>
       Estás sin conexión. Tus datos se guardarán localmente
@@ -30,6 +30,10 @@
       <p *ngIf="vehiculoGuardado">
         Vehículo almacenado: {{ vehiculoGuardado }}
       </p>
+
+      <p *ngIf="syncService.mensajeSincronizacion">
+  {{ syncService.mensajeSincronizacion }}
+</p>
 
     </ion-card-content>
   </ion-card>

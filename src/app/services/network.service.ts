@@ -1,4 +1,5 @@
 
+
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Network } from '@capacitor/network';
@@ -8,15 +9,12 @@ import { Network } from '@capacitor/network';
 })
 export class NetworkService {
 
-  // Estado de conexión compartido con la aplicación
   private connectedSubject = new BehaviorSubject<boolean>(false);
 
-  // Observable que permite consultar el estado de la red
   isConnected$ = this.connectedSubject.asObservable();
 
   private listenerRegistered = false;
 
-  // Consulta el estado inicial y escucha los cambios de conexión
   async startMonitoring(): Promise<void> {
 
     if (this.listenerRegistered) {
@@ -24,9 +22,11 @@ export class NetworkService {
     }
 
     try {
+      // Consultar el estado inicial
       const status = await Network.getStatus();
       this.connectedSubject.next(status.connected);
 
+      // Escuchar cambios de conectividad
       await Network.addListener(
         'networkStatusChange',
         (status) => {
@@ -37,6 +37,16 @@ export class NetworkService {
           );
         }
       );
+
+      // Comprobar periódicamente el estado de la red
+      setInterval(async () => {
+        try {
+          const currentStatus = await Network.getStatus();
+          this.connectedSubject.next(currentStatus.connected);
+        } catch (error) {
+          console.error('Error al consultar la red:', error);
+        }
+      }, 5000);
 
       this.listenerRegistered = true;
 

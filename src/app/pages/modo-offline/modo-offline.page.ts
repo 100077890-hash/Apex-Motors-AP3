@@ -1,6 +1,9 @@
 
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
+import { Storage } from '@ionic/storage-angular';
+import { NetworkService } from '../../services/network.service';
+import { SyncService } from '../../services/sync';
 
 import {
   IonContent,
@@ -14,8 +17,6 @@ import {
   IonButton
 } from '@ionic/angular';
 
-import { Storage } from '@ionic/storage-angular';
-
 @Component({
   selector: 'app-modo-offline',
   templateUrl: './modo-offline.page.html',
@@ -23,6 +24,7 @@ import { Storage } from '@ionic/storage-angular';
   standalone: true,
   imports: [
     CommonModule,
+    AsyncPipe,
     IonContent,
     IonHeader,
     IonTitle,
@@ -41,9 +43,11 @@ export class ModoOfflinePage implements OnInit {
 
   private storage!: Storage;
 
-  constructor(
-    private storageService: Storage
-  ) {}
+constructor(
+  private storageService: Storage,
+  public syncService: SyncService,
+  public networkService: NetworkService
+) {}
 
   async ngOnInit() {
     try {
