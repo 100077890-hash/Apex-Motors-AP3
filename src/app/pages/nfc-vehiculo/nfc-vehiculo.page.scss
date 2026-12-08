@@ -1,0 +1,98 @@
+
+ion-content {
+  --background: #101216;
+  color: #ffffff;
+}
+
+.encabezado {
+  text-align: center;
+  margin: 25px 0;
+
+  h1 {
+    color: #f5b700;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #b5b5b5;
+    font-size: 14px;
+  }
+}
+
+.nfc-card,
+.vehiculo-card {
+  background: #1c2028;
+  color: #ffffff;
+  border-radius: 16px;
+  margin: 16px 0;
+  border: 1px solid #343a46;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+ion-card-title {
+  color: #f5b700;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nfc-card ion-card-content > p {
+  color: #d0d0d0;
+  line-height: 1.6;
+}
+
+.icono-nfc {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+
+  ion-icon {
+    font-size: 65px;
+    color: #f5b700;
+  }
+}
+
+ion-button {
+  margin-top: 18px;
+  font-weight: 700;
+  --border-radius: 10px;
+}
+
+.mensaje {
+  text-align: center;
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+ion-badge {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+}
+
+.vehiculo-card h2 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #ffffff;
+  --border-color: #343a46;
+
+  h3 {
+    color: #f5b700;
+    font-weight: 600;
+  }
+
+  p {
+    color: #d0d0d0;
+    margin-top: 5px;
+  }
+}
+

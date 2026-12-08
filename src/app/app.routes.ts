@@ -30,4 +30,8 @@ export const routes: Routes = [
     path: 'modo-offline',
     loadComponent: () => import('./pages/modo-offline/modo-offline.page').then((m) => m.ModoOfflinePage),
   },
+  {
+    path: 'nfc-vehiculo',
+    loadComponent: () => import('./pages/nfc-vehiculo/nfc-vehiculo.page').then((m) => m.NfcVehiculoPage),
+  },
 ];
