@@ -1,33 +1,76 @@
 
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-title>Mapa y rastreo</ion-title>
+<ion-header class="apex-header">
+  <ion-toolbar>
+    <ion-title>
+      <span class="titulo-apex">APEX MOTORS</span>
+      <span class="subtitulo-apex">MAPA Y RASTREO</span>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="apex-content ion-padding">
 
-  <ion-card>
+  <div class="encabezado-rastreo">
+    <p class="etiqueta-apex">PREMIUM AUTOMOTIVE</p>
+    <h2>Seguimiento del vehículo</h2>
+    <p class="descripcion">
+      Controla la ubicación de tu vehículo en tiempo real.
+    </p>
+  </div>
+
+  <ion-card class="apex-card">
     <ion-card-content>
-      <h2>Ubicación del vehículo</h2>
-      <p>{{ estado }}</p>
+
+      <div class="seccion-titulo">
+        <div>
+          <p class="etiqueta-apex">LOCALIZACIÓN</p>
+          <h2>Ubicación del vehículo</h2>
+        </div>
+        <span class="indicador-dorado"></span>
+      </div>
+
+      <div class="estado-rastreo">
+        <span class="punto-estado"></span>
+        {{ estado }}
+      </div>
 
       <div class="mapa" #mapElement></div>
 
-      <div class="coordenadas" *ngIf="latitud !== null && longitud !== null">
-        <p><strong>Latitud:</strong> {{ latitud }}</p>
-        <p><strong>Longitud:</strong> {{ longitud }}</p>
-        <p><strong>Precisión:</strong> {{ precision }} metros</p>
+      <div
+        class="coordenadas"
+        *ngIf="latitud !== null && longitud !== null">
+
+        <p class="etiqueta-apex">INFORMACIÓN GPS</p>
+
+        <div class="dato-gps">
+          <span>Latitud</span>
+          <strong>{{ latitud }}</strong>
+        </div>
+
+        <div class="dato-gps">
+          <span>Longitud</span>
+          <strong>{{ longitud }}</strong>
+        </div>
+
+        <div class="dato-gps">
+          <span>Precisión</span>
+          <strong>{{ precision }} metros</strong>
+        </div>
+
       </div>
 
       <div class="botones">
-        <ion-button expand="block" (click)="obtenerUbicacion()">
+
+        <ion-button
+          expand="block"
+          class="boton-dorado"
+          (click)="obtenerUbicacion()">
           Obtener ubicación
         </ion-button>
 
         <ion-button
           expand="block"
-          color="success"
+          class="boton-contorno"
           (click)="iniciarRastreo()"
           [disabled]="rastreando">
           Iniciar rastreo
@@ -35,12 +78,19 @@
 
         <ion-button
           expand="block"
-          color="danger"
+          class="boton-detener"
           (click)="detenerRastreo()"
           [disabled]="!rastreando">
           Detener rastreo
         </ion-button>
+
       </div>
+
+      <div class="pie-apex">
+        <p>APEX MOTORS</p>
+        <span>CONDUCE LA EXCELENCIA</span>
+      </div>
+
     </ion-card-content>
   </ion-card>
 

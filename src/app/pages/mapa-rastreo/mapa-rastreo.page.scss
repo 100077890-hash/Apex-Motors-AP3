@@ -1,39 +1,287 @@
 
+:host {
+  --apex-black: #0B0D10;
+  --apex-panel: #171D24;
+  --apex-gold: #C9A45E;
+  --apex-white: #FFFFFF;
+  --apex-gray: #A7ADB5;
+  --apex-border: #30343A;
+
+  display: block;
+  background: var(--apex-black);
+  min-height: 100%;
+  color: var(--apex-white);
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--apex-gold);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .mapa {
   width: 100%;
   height: 400px;
   min-height: 350px;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   margin-top: 15px;
   z-index: 1;
+  background: #11151A;
+  border: 1px solid var(--apex-gold);
+  box-shadow: 0 4px 18px rgba(201, 164, 94, 0.12);
 }
 
-h2 {
-  font-size: 20px;
-  font-weight: bold;
-  margin-bottom: 10px;
+/* Estilo oscuro para mapas Leaflet */
+.mapa .leaflet-container {
+  background: #0B0D10;
 }
 
+.mapa .leaflet-tile {
+  filter: brightness(0.65) grayscale(0.85) contrast(1.15);
+}
+
+/* Controles del mapa */
+.mapa .leaflet-control-zoom a {
+  background: #171D24;
+  color: var(--apex-gold);
+  border-color: var(--apex-border);
+}
+
+.mapa .leaflet-control-attribution {
+  background: rgba(11, 13, 16, 0.85);
+  color: var(--apex-gray);
+}
+
+/* Información de coordenadas */
 .coordenadas {
-  margin-top: 15px;
-  padding: 12px;
-  background: #f1f4f9;
-  border-radius: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  background: var(--apex-panel);
+  border: 1px solid var(--apex-border);
+  border-left: 3px solid var(--apex-gold);
+  border-radius: 12px;
   overflow-wrap: anywhere;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .coordenadas p {
-  margin: 8px 0;
-  color: #222;
+  margin: 10px 0;
+  color: var(--apex-gray);
   font-size: 14px;
+  line-height: 1.5;
 }
 
+.coordenadas strong {
+  color: var(--apex-gold);
+}
+
+/* Botones */
 .botones {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .botones ion-button {
-  margin-bottom: 10px;
+  --background: var(--apex-gold);
+  --background-hover: #D8B878;
+  --background-activated: #B18D4B;
+  --color: #0B0D10;
+  --border-radius: 10px;
+  --box-shadow: 0 4px 12px rgba(201, 164, 94, 0.18);
+
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.botones ion-button[fill="outline"] {
+  --background: transparent;
+  --color: var(--apex-gold);
+  --border-color: var(--apex-gold);
+  --border-width: 1px;
+  --box-shadow: none;
+}
+
+@media (max-width: 576px) {
+  .mapa {
+    height: 350px;
+    min-height: 300px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  .coordenadas {
+    padding: 13px;
+  }
+}
+
+/* Encabezado Apex Motors */
+.apex-header ion-toolbar {
+  --background: #0B0D10;
+  --color: #FFFFFF;
+  --border-color: #30343A;
+}
+
+.titulo-apex {
+  display: block;
+  color: #C9A45E;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.subtitulo-apex {
+  display: block;
+  color: #A7ADB5;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+/* Fondo principal */
+.apex-content {
+  --background: #0B0D10;
+}
+
+/* Encabezado de seguimiento */
+.encabezado-rastreo {
+  padding: 12px 5px 18px;
+}
+
+.encabezado-rastreo h2 {
+  color: #FFFFFF;
+  text-transform: none;
+  font-size: 24px;
+}
+
+.descripcion {
+  color: #A7ADB5;
+  font-size: 14px;
+}
+
+/* Tarjeta principal */
+.apex-card {
+  margin: 0;
+  background: #171D24;
+  border: 1px solid #30343A;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.apex-card ion-card-content {
+  padding: 18px;
+}
+
+.seccion-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seccion-titulo h2 {
+  color: #FFFFFF;
+  text-transform: none;
+  font-size: 18px;
+}
+
+.indicador-dorado {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #C9A45E;
+  box-shadow: 0 0 12px rgba(201,164,94,0.6);
+}
+
+.etiqueta-apex {
+  color: #C9A45E;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Estado del rastreo */
+.estado-rastreo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #FFFFFF;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.punto-estado {
+  width: 9px;
+  height: 9px;
+  background: #C9A45E;
+  border-radius: 50%;
+}
+
+/* Datos GPS */
+.dato-gps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid #30343A;
+}
+
+.dato-gps span {
+  color: #A7ADB5;
+  font-size: 12px;
+}
+
+.dato-gps strong {
+  color: #FFFFFF;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Botones */
+.boton-dorado {
+  --background: #C9A45E;
+  --color: #0B0D10;
+  font-weight: 800;
+  --border-radius: 10px;
+}
+
+.boton-contorno {
+  --background: transparent;
+  --color: #C9A45E;
+  --border-color: #C9A45E;
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: 10px;
+  font-weight: 700;
+}
+
+.boton-detener {
+  --background: #25282D;
+  --color: #FFFFFF;
+  --border-radius: 10px;
+  font-weight: 700;
+}
+
+.pie-apex {
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #30343A;
+}
+
+.pie-apex p {
+  color: #C9A45E;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.pie-apex span {
+  color: #A7ADB5;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
