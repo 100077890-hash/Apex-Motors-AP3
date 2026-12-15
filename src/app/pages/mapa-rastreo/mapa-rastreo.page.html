@@ -1,0 +1,48 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mapa y rastreo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-content>
+      <h2>Ubicación del vehículo</h2>
+      <p>{{ estado }}</p>
+
+      <div class="mapa" #mapElement></div>
+
+      <div class="coordenadas" *ngIf="latitud !== null && longitud !== null">
+        <p><strong>Latitud:</strong> {{ latitud }}</p>
+        <p><strong>Longitud:</strong> {{ longitud }}</p>
+        <p><strong>Precisión:</strong> {{ precision }} metros</p>
+      </div>
+
+      <div class="botones">
+        <ion-button expand="block" (click)="obtenerUbicacion()">
+          Obtener ubicación
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="iniciarRastreo()"
+          [disabled]="rastreando">
+          Iniciar rastreo
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          (click)="detenerRastreo()"
+          [disabled]="!rastreando">
+          Detener rastreo
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+

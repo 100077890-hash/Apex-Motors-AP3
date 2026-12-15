@@ -1,0 +1,39 @@
+
+.mapa {
+  width: 100%;
+  height: 400px;
+  min-height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+  z-index: 1;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.coordenadas {
+  margin-top: 15px;
+  padding: 12px;
+  background: #f1f4f9;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.coordenadas p {
+  margin: 8px 0;
+  color: #222;
+  font-size: 14px;
+}
+
+.botones {
+  margin-top: 18px;
+}
+
+.botones ion-button {
+  margin-bottom: 10px;
+}
+

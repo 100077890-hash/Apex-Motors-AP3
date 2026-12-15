@@ -34,4 +34,8 @@ export const routes: Routes = [
     path: 'nfc-vehiculo',
     loadComponent: () => import('./pages/nfc-vehiculo/nfc-vehiculo.page').then((m) => m.NfcVehiculoPage),
   },
+  {
+    path: 'mapa-rastreo',
+    loadComponent: () => import('./pages/mapa-rastreo/mapa-rastreo.page').then((m) => m.MapaRastreoPage),
+  },
 ];
