@@ -1,4 +1,3 @@
-
 <ion-header>
   <ion-toolbar color="dark">
     <ion-title>APEX MOTORS</ion-title>
@@ -58,6 +57,144 @@
       <p *ngIf="latitude === null && !locationError"
          class="helper-text">
         Presiona el botón para obtener las coordenadas reales de tu dispositivo.
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SECCIÓN DE GEOFENCING -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Geofencing y cálculo de distancias</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p class="helper-text">
+        Define un punto de referencia y un radio para comprobar
+        si tu ubicación se encuentra dentro o fuera del área establecida.
+      </p>
+
+      <!-- PUNTO DE REFERENCIA -->
+      <h3 class="geofence-subtitle">Punto de referencia</h3>
+
+      <ion-button
+        expand="block"
+        (click)="setReferenceToCurrentLocation()"
+        [disabled]="geofenceLoading">
+        {{ geofenceLoading
+          ? 'Obteniendo ubicación...'
+          : 'Usar mi ubicación actual como referencia' }}
+      </ion-button>
+
+      <div class="geofence-input">
+        <label for="referenceLatitude">Latitud de referencia</label>
+        <input
+          id="referenceLatitude"
+          type="number"
+          step="any"
+          min="-90"
+          max="90"
+          placeholder="Ej. 19.279762"
+          [value]="referenceLatitude ?? ''"
+          (input)="onReferenceLatitudeChange($event)">
+      </div>
+
+      <div class="geofence-input">
+        <label for="referenceLongitude">Longitud de referencia</label>
+        <input
+          id="referenceLongitude"
+          type="number"
+          step="any"
+          min="-180"
+          max="180"
+          placeholder="Ej. -70.267823"
+          [value]="referenceLongitude ?? ''"
+          (input)="onReferenceLongitudeChange($event)">
+      </div>
+
+      <div *ngIf="referenceLatitude !== null &&
+                  referenceLongitude !== null"
+           class="reference-summary">
+
+        <p>
+          <strong>Punto de referencia establecido:</strong>
+        </p>
+
+        <p>Latitud: {{ referenceLatitude | number:'1.6-6' }}</p>
+        <p>Longitud: {{ referenceLongitude | number:'1.6-6' }}</p>
+
+      </div>
+
+      <!-- RADIO DE LA GEOFENCE -->
+      <h3 class="geofence-subtitle">Radio de la geocerca</h3>
+
+      <div class="geofence-input">
+        <label for="geofenceRadius">Radio permitido (metros)</label>
+        <input
+          id="geofenceRadius"
+          type="number"
+          min="1"
+          max="20000000"
+          step="1"
+          [value]="geofenceRadius"
+          (input)="onGeofenceRadiusChange($event)">
+      </div>
+
+      <p class="helper-text">
+        El usuario se considerará dentro del área cuando la distancia
+        calculada sea menor o igual al radio establecido.
+      </p>
+
+      <!-- BOTÓN DE COMPROBACIÓN -->
+      <ion-button
+        expand="block"
+        (click)="checkGeofence()"
+        [disabled]="geofenceLoading">
+        {{ geofenceLoading
+          ? 'Comprobando ubicación...'
+          : 'Comprobar geocerca' }}
+      </ion-button>
+
+      <!-- ERRORES -->
+      <div *ngIf="geofenceError" class="error-message">
+        {{ geofenceError }}
+      </div>
+
+      <!-- RESULTADO -->
+      <div *ngIf="geofenceDistance !== null"
+           class="geofence-result"
+           [class.geofence-inside]="geofenceStatus === 'inside'"
+           [class.geofence-outside]="geofenceStatus === 'outside'">
+
+        <h3>
+          {{ geofenceStatus === 'inside'
+            ? 'Dentro de la geocerca'
+            : 'Fuera de la geocerca' }}
+        </h3>
+
+        <div class="data-item">
+          <span>Distancia calculada</span>
+          <strong>{{ geofenceDistance | number:'1.2-2' }} metros</strong>
+        </div>
+
+        <div class="data-item">
+          <span>Radio permitido</span>
+          <strong>{{ geofenceRadius | number:'1.0-0' }} metros</strong>
+        </div>
+
+        <p>{{ geofenceMessage }}</p>
+
+      </div>
+
+      <p *ngIf="geofenceMessage && geofenceDistance === null"
+         class="success-message">
+        {{ geofenceMessage }}
+      </p>
+
+      <p class="helper-text">
+        El cálculo se realiza mediante la fórmula de Haversine,
+        utilizando las coordenadas GPS del dispositivo.
       </p>
 
     </ion-card-content>
@@ -124,3 +261,4 @@
   </ion-card>
 
 </ion-content>
+
