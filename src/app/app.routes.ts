@@ -14,6 +14,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/detalle-vehiculo/detalle-vehiculo.page').then((m) => m.DetalleVehiculoPage),
   },
   {
+    path: 'detalle-vehiculo/:id',
+    loadComponent: () =>
+      import('./pages/detalle-vehiculo/detalle-vehiculo.page')
+        .then((m) => m.DetalleVehiculoPage),
+  },
+  {
     path: 'perfil',
     loadComponent: () => import('./pages/perfil/perfil.page').then((m) => m.PerfilPage),
   },
@@ -29,5 +35,9 @@ export const routes: Routes = [
   {
     path: 'modo-offline',
     loadComponent: () => import('./pages/modo-offline/modo-offline.page').then((m) => m.ModoOfflinePage),
+  },
+  {
+    path: 'ubicacion',
+    loadComponent: () => import('./pages/ubicacion/ubicacion.page').then((m) => m.UbicacionPage),
   },
 ];

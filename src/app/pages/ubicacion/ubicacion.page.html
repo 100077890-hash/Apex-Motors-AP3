@@ -1,0 +1,126 @@
+
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>APEX MOTORS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="location-heading">
+    <h1>Localización y sensores</h1>
+    <p>Consulta tu ubicación y los movimientos de tu dispositivo.</p>
+  </div>
+
+  <!-- SECCIÓN DE GEOLOCALIZACIÓN -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Mi ubicación actual</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-button
+        expand="block"
+        (click)="getLocation()"
+        [disabled]="loading">
+        {{ loading ? 'Obteniendo ubicación...' : 'Obtener mi ubicación' }}
+      </ion-button>
+
+      <div *ngIf="locationError" class="error-message">
+        {{ locationError }}
+      </div>
+
+      <div *ngIf="latitude !== null && longitude !== null"
+           class="location-data">
+
+        <div class="data-item">
+          <span>Latitud</span>
+          <strong>{{ latitude | number:'1.6-6' }}</strong>
+        </div>
+
+        <div class="data-item">
+          <span>Longitud</span>
+          <strong>{{ longitude | number:'1.6-6' }}</strong>
+        </div>
+
+        <div class="data-item">
+          <span>Precisión del GPS</span>
+          <strong>{{ accuracy | number:'1.1-2' }} metros</strong>
+        </div>
+
+        <p class="success-message">
+          Ubicación obtenida correctamente.
+        </p>
+
+      </div>
+
+      <p *ngIf="latitude === null && !locationError"
+         class="helper-text">
+        Presiona el botón para obtener las coordenadas reales de tu dispositivo.
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SECCIÓN DEL ACELERÓMETRO -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Acelerómetro</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p class="helper-text">
+        Detecta los movimientos y la orientación de tu dispositivo.
+      </p>
+
+      <div class="sensor-data">
+
+        <div class="sensor-axis">
+          <span>Eje X</span>
+          <strong>{{ acceleration.x | number:'1.2-2' }}</strong>
+          <small>m/s²</small>
+        </div>
+
+        <div class="sensor-axis">
+          <span>Eje Y</span>
+          <strong>{{ acceleration.y | number:'1.2-2' }}</strong>
+          <small>m/s²</small>
+        </div>
+
+        <div class="sensor-axis">
+          <span>Eje Z</span>
+          <strong>{{ acceleration.z | number:'1.2-2' }}</strong>
+          <small>m/s²</small>
+        </div>
+
+      </div>
+
+      <div *ngIf="sensorError" class="error-message">
+        {{ sensorError }}
+      </div>
+
+      <ion-button
+        *ngIf="!sensorActive"
+        expand="block"
+        (click)="startAccelerometer()">
+        Activar acelerómetro
+      </ion-button>
+
+      <ion-button
+        *ngIf="sensorActive"
+        expand="block"
+        color="medium"
+        (click)="stopAccelerometer()">
+        Detener acelerómetro
+      </ion-button>
+
+      <p class="success-message" *ngIf="sensorActive">
+        Sensor activo: detectando movimientos.
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

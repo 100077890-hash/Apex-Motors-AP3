@@ -7,7 +7,8 @@ import {
   homeOutline,
   carSportOutline,
   personOutline,
-  settingsOutline
+  settingsOutline,
+  locationOutline
 } from 'ionicons/icons';
 
 import {
@@ -45,6 +46,11 @@ export class OpcionesNavegacionComponent {
       ruta: '/catalogo'
     },
     {
+      titulo: 'Ubicación y sensores',
+      icono: 'location-outline',
+      ruta: '/ubicacion'
+    },
+    {
       titulo: 'Perfil',
       icono: 'person-outline',
       ruta: '/perfil'
@@ -61,7 +67,8 @@ export class OpcionesNavegacionComponent {
       homeOutline,
       carSportOutline,
       personOutline,
-      settingsOutline
+      settingsOutline,
+      locationOutline
     });
   }
 }

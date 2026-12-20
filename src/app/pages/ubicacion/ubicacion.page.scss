@@ -1,0 +1,143 @@
+
+:host {
+  --gold: #d6ad60;
+  --dark-card: #1b1b1b;
+  --text-secondary: #a8a8a8;
+}
+
+ion-content {
+  --background: #101010;
+}
+
+ion-toolbar {
+  --background: #111111;
+  --color: #d6ad60;
+}
+
+.location-heading {
+  margin: 15px 5px 22px;
+  text-align: left;
+
+  h1 {
+    color: #d6ad60;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #aaaaaa;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+ion-card {
+  background: var(--dark-card);
+  border: 1px solid #343434;
+  border-radius: 14px;
+  margin: 12px 0 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+ion-card-title {
+  color: var(--gold);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+ion-card-content {
+  color: #eeeeee;
+}
+
+ion-button {
+  --background: #d6ad60;
+  --background-activated: #b88c42;
+  --color: #151515;
+  --border-radius: 10px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.location-data {
+  margin-top: 20px;
+}
+
+.data-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: #252525;
+  border-radius: 9px;
+  border-left: 3px solid var(--gold);
+
+  span {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  strong {
+    color: #ffffff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.helper-text {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+.success-message {
+  color: #65d995;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.error-message {
+  background: #482323;
+  color: #ff9999;
+  border: 1px solid #753b3b;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sensor-data {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.sensor-axis {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 5px;
+  background: #252525;
+  border-radius: 10px;
+  border-bottom: 2px solid var(--gold);
+
+  span {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  strong {
+    color: var(--gold);
+    font-size: 19px;
+  }
+
+  small {
+    color: #999999;
+    font-size: 10px;
+  }
+}
