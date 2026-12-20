@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 import {
   IonHeader,
@@ -21,6 +22,7 @@ import {
   templateUrl: './catalogo.page.html',
   styleUrls: ['./catalogo.page.scss'],
   imports: [
+    RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -41,3 +43,4 @@ export class CatalogoPage {
   constructor() {}
 
 }
+

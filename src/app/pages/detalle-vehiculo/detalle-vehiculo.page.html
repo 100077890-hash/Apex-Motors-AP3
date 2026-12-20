@@ -12,14 +12,16 @@
 
 <ion-content [fullscreen]="true" class="detail-content">
 
-  <main class="detail-wrapper">
+  <main class="detail-wrapper" *ngIf="vehiculo as v">
 
+    <!-- ENCABEZADO -->
     <section class="detail-intro">
       <p class="eyebrow">EXCLUSIVIDAD SOBRE RUEDAS</p>
       <h1>Detalles del vehículo</h1>
       <p>Descubre cada detalle de nuestra selección premium.</p>
     </section>
 
+    <!-- IMAGEN DEL VEHÍCULO -->
     <section class="vehicle-image-section">
 
       <div
@@ -27,29 +29,34 @@
         (touchstart)="iniciarGestos($event)"
         (touchmove)="moverGestos($event)"
         (touchend)="finalizarGestos()"
-        (touchcancel)="finalizarGestos()"
-      >
+        (touchcancel)="finalizarGestos()">
+
         <img
-          src="https://commons.wikimedia.org/wiki/Special:FilePath/M4_Comp.jpg"
-          alt="BMW M4 Competition"
+          [src]="v.imagen"
+          [alt]="v.nombre"
           [style.transform]="'scale(' + escala + ')'"
           draggable="false"
         />
 
-        <div class="image-label">BMW M SERIES</div>
+        <div class="image-label">
+          {{ v.marca }}
+        </div>
 
+        <!-- INFORMACIÓN CONTEXTUAL -->
         <div class="info-contextual" *ngIf="mostrarInfo">
-          <strong>BMW M4 Competition</strong>
-          <p>Motor deportivo de alto rendimiento.</p>
-          <p>Potencia y elegancia en un solo vehículo.</p>
+
+          <strong>{{ v.nombre }}</strong>
+          <p>{{ v.descripcion }}</p>
+          <p>Motor: {{ v.motor }}</p>
+          <p>Transmisión: {{ v.transmision }}</p>
 
           <ion-button
             color="warning"
             size="small"
-            (click)="cerrarInfo()"
-          >
+            (click)="cerrarInfo()">
             Cerrar información
           </ion-button>
+
         </div>
       </div>
 
@@ -59,22 +66,31 @@
 
     </section>
 
+    <!-- INFORMACIÓN PRINCIPAL -->
     <section class="vehicle-heading">
+
       <div>
-        <p class="vehicle-category">DEPORTIVO PREMIUM</p>
-        <h2>BMW M4 Competition</h2>
+        <p class="vehicle-category">
+          {{ v.marca }} · {{ v.categoria }}
+        </p>
+
+        <h2>{{ v.nombre }}</h2>
+
         <p class="vehicle-description">
-          Ingeniería alemana, potencia y diseño extraordinario.
+          {{ v.descripcion }}
         </p>
       </div>
 
       <div class="vehicle-price">
         <small>PRECIO</small>
-        <strong>US$85,000</strong>
+        <strong>{{ v.precio }}</strong>
       </div>
+
     </section>
 
+    <!-- ESPECIFICACIONES -->
     <section class="specifications-section">
+
       <div class="section-heading">
         <span>01</span>
         <h3>Especificaciones</h3>
@@ -90,26 +106,29 @@
 
         <article class="spec-card">
           <ion-icon name="settings-outline"></ion-icon>
-          <small>TRANSMISIÓN</small>
-          <strong>Automática</strong>
+          <small>MOTOR</small>
+          <strong>{{ v.motor }}</strong>
         </article>
 
         <article class="spec-card">
           <ion-icon name="water-outline"></ion-icon>
-          <small>COMBUSTIBLE</small>
-          <strong>Gasolina</strong>
+          <small>TRANSMISIÓN</small>
+          <strong>{{ v.transmision }}</strong>
         </article>
 
         <article class="spec-card">
           <ion-icon name="speedometer-outline"></ion-icon>
           <small>CATEGORÍA</small>
-          <strong>Deportivo</strong>
+          <strong>{{ v.categoria }}</strong>
         </article>
 
       </div>
+
     </section>
 
+    <!-- BENEFICIOS -->
     <section class="benefits-section">
+
       <div class="section-heading">
         <span>02</span>
         <h3>Beneficios incluidos</h3>
@@ -130,21 +149,31 @@
           <p>Mayor tranquilidad en tu compra.</p>
         </div>
       </div>
+
     </section>
 
+    <!-- COTIZACIÓN -->
     <section class="quotation-section">
       <p>¿Listo para conducir la excelencia?</p>
 
       <ion-button
         expand="block"
         class="quotation-button"
-        (click)="cotizarVehiculo()"
-      >
+        (click)="cotizarVehiculo()">
+
         SOLICITAR COTIZACIÓN
+
         <ion-icon name="car-sport-outline" slot="end"></ion-icon>
+
       </ion-button>
     </section>
 
   </main>
+
+  <!-- VEHÍCULO NO ENCONTRADO -->
+  <div class="detail-wrapper" *ngIf="!vehiculo">
+    <h2>Vehículo no encontrado</h2>
+    <p>El vehículo solicitado no está disponible en nuestro catálogo.</p>
+  </div>
 
 </ion-content>

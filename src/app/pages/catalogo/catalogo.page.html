@@ -1,4 +1,3 @@
-
 <ion-content [fullscreen]="true" class="catalog-content">
 
   <main class="catalog-wrapper">
@@ -71,9 +70,12 @@
               <h2>US$ 135,000</h2>
             </div>
 
-            <ion-button class="detail-button">
-              Ver detalles
-            </ion-button>
+            
+          <ion-button
+            class="detail-button"
+            [routerLink]="['/detalle-vehiculo', 'porsche']">
+            Ver detalles
+          </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
@@ -107,9 +109,12 @@
               <h2>US$ 98,000</h2>
             </div>
 
-            <ion-button class="detail-button">
-              Ver detalles
-            </ion-button>
+            
+          <ion-button
+            class="detail-button"
+            [routerLink]="['/detalle-vehiculo', 'bmw']">
+            Ver detalles
+          </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
@@ -143,9 +148,12 @@
               <h2>US$ 160,000</h2>
             </div>
 
-            <ion-button class="detail-button">
-              Ver detalles
-            </ion-button>
+            
+          <ion-button
+            class="detail-button"
+            [routerLink]="['/detalle-vehiculo', 'mercedes']">
+            Ver detalles
+          </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
@@ -179,9 +187,12 @@
               <h2>US$ 350,000</h2>
             </div>
 
-            <ion-button class="detail-button">
-              Ver detalles
-            </ion-button>
+            
+          <ion-button
+            class="detail-button"
+            [routerLink]="['/detalle-vehiculo', 'ferrari']">
+            Ver detalles
+          </ion-button>
           </div>
         </ion-card-content>
       </ion-card>
